@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website to Your Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Cairo:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-bg: #f8c8d3; 
+            --main-pink: #d81b60;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            margin: 0; padding: 0;
+            font-family: 'Cairo', sans-serif;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh;
+        }
+
+        /* شاشة الدخول - مطابقة للصور */
+        #login {
+            height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; width: 100%;
+        }
+
+        .password-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            animation: bounceIn 1s forwards;
+        }
+
+        .password-content h3 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--main-pink);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            text-align: center;
+            outline: none;
+            color: #d81b60;
+        }
+
+        .enter-btn {
+            background-color: var(--main-pink);
+            color: white;
+            border: none;
+            padding: 10px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        /* شاشة الترحيب المؤقتة */
+        #welcome-screen {
+            display: none;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .welcome-msg {
+            font-family: 'Great Vibes', cursive;
+            color: var(--main-pink);
+            font-size: 2.5rem;
+            padding: 20px;
+        }
+
+        /* المحتوى الرئيسي */
+        #main-content {
+            display: none;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            animation: fadeIn 1.5s;
+        }
+
+        .box {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="login">
+        <div class="password-content">
+            <h3>Enter the secret code</h3>
+            <input type="text" id="passCode" placeholder="28/6/2009">
+            <br>
+            <button class="enter-btn" onclick="checkPass()">Enter</button>
+        </div>
+    </div>
+
+    <div id="welcome-screen">
+        <h1 class="welcome-msg">Welcome my love, enjoy your stay</h1>
+    </div>
+
+    <div id="main-content">
+        <div class="box" style="text-align: center;">
+            <h2 style="font-family: 'Great Vibes', cursive; color: #d81b60; font-size: 2.2rem;">For Naboushti ❤️</h2>
+            <p style="font-style: italic; color: #666; line-height: 1.6;">
+                "Every picture tells a story of us."
+            </p>
+        </div>
+
+        <div class="box">
+            <div class="gallery-grid" id="gallery"></div>
+        </div>
+    </div>
+
+    <script>
+        // جميع الروابط الـ 39 محولة وجاهزة
+        const images = [
+            "https://i.ibb.co/mF5x93sq/image.jpg", "https://i.ibb.co/1tcybFKb/image.jpg", "https://i.ibb.co/tPwLLpqF/image.jpg",
+            "https://i.ibb.co/1t8ymF0J/image.jpg", "https://i.ibb.co/60Mg84Y1/image.jpg", "https://i.ibb.co/5wFywhq/image.jpg",
+            "https://i.ibb.co/5HCJz2n/image.jpg", "https://i.ibb.co/HTLYsp0Z/image.jpg", "https://i.ibb.co/XZ8mryS1/image.jpg",
+            "https://i.ibb.co/jvtTNZzs/image.jpg", "https://i.ibb.co/S8fnVfc/image.jpg", "https://i.ibb.co/HT28cqZ0/image.jpg",
+            "https://i.ibb.co/LDyVpvtR/image.jpg", "https://i.ibb.co/hvQHC6g/image.jpg", "https://i.ibb.co/PzZkjwn7/image.jpg",
+            "https://i.ibb.co/Zz6zwk87/image.jpg", "https://i.ibb.co/TBZFhj93/image.jpg", "https://i.ibb.co/QFkQDfPz/image.jpg",
+            "https://i.ibb.co/GQ8CNLrj/image.jpg", "https://i.ibb.co/JNmFJy1/image.jpg", "https://i.ibb.co/whK8rR9D/image.jpg",
+            "https://i.ibb.co/prPL7sVK/image.jpg", "https://i.ibb.co/cKgBhj1/image.jpg", "https://i.ibb.co/HpXfrXz7/image.jpg",
+            "https://i.ibb.co/TBnZLhRb/image.jpg", "https://i.ibb.co/YBMjWXHZ/image.jpg", "https://i.ibb.co/xtdHqW8z/image.jpg",
+            "https://i.ibb.co/5xF713mT/image.jpg", "https://i.ibb.co/2H5nnb6/image.jpg", "https://i.ibb.co/fVtPb278/image.jpg",
+            "https://i.ibb.co/5xSrb9Ph/image.jpg", "https://i.ibb.co/XftWWf8n/image.jpg", "https://i.ibb.co/KpGpwKMQ/image.jpg",
+            "https://i.ibb.co/qYH4vh3C/image.jpg", "https://i.ibb.co/wZ4xNqc7/image.jpg", "https://i.ibb.co/fzBFFGXX/image.jpg",
+            "https://i.ibb.co/V0kY2s8F/image.jpg", "https://i.ibb.co/4Z9mh1yY/image.jpg", "https://i.ibb.co/BVpXJKjK/image.jpg"
+        ];
+
+        function checkPass() {
+            const input = document.getElementById('passCode').value;
+            if(input === "28/6/2009") {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('welcome-screen').style.display = 'flex';
+                
+                setTimeout(() => {
+                    document.getElementById('welcome-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    loadGallery();
+                }, 2500);
+            } else {
+                alert("Incorrect date!");
+            }
+        }
+
+        function loadGallery() {
+            const container = document.getElementById('gallery');
+            container.innerHTML = images.map(src => `<img src="${src}" onclick="window.open(this.src)">`).join('');
+        }
+    </script>
+</body>
+</html>
